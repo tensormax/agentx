@@ -1,0 +1,7 @@
+﻿.venv/
+agentx/.venv/
+agentx/.env
+Internship-euron-git-backup/
+__pycache__/
+*.py[cod]
+.pytest_cache/
