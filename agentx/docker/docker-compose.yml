@@ -1,0 +1,55 @@
+services:
+  agentx:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      ENV: ${ENV:-prod}
+      MEMORY_BACKEND: ${MEMORY_BACKEND:-in_memory}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      MEMORY_TTL_SECONDS: ${MEMORY_TTL_SECONDS:-0}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://agentx:agentx@postgres:5432/agentx}
+    # Postgres is optional: without the profile the API starts in in-memory
+    # mode (or Redis when its profile is enabled) and does not wait for it.
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+    restart: unless-stopped
+
+  # Optional backing services: `docker compose --profile redis up`
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # Optional persistent Postgres store for chat history:
+  # `docker compose ... --profile postgres up --build`
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: agentx
+      POSTGRES_PASSWORD: agentx
+      POSTGRES_DB: agentx
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentx -d agentx"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  redis_data:
+  postgres_data:

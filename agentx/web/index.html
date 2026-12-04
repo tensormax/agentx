@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentX — Multi-Agent Legal Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">AX</span>
+        <div>
+          <h1>AgentX</h1>
+          <p>Multi-agent legal analysis, with a trace of every hand-off</p>
+        </div>
+      </div>
+      <div id="health" class="health">Checking API…</div>
+    </header>
+
+    <main>
+      <section class="card" id="inputCard">
+        <div class="card-head">
+          <h2>New analysis</h2>
+          <span class="hint">Attach a PDF or ask a question; risky clauses are delegated.</span>
+        </div>
+
+        <label for="query">Your question</label>
+        <textarea id="query" rows="3" spellcheck="false">Analyze this contract clause for risks: the supplier has unlimited liability and indemnifies all losses.</textarea>
+
+        <div class="examples">
+          <button class="chip" data-query="Analyze this contract clause for risks: the supplier has unlimited liability and indemnifies all losses.">Contract risk</button>
+          <button class="chip" data-query="Summarise the applicable precedent and litigation risk in this case.">Case analysis</button>
+          <button class="chip" data-query="What is our exposure under the indemnity clause?">Risk exposure</button>
+        </div>
+
+        <div class="upload">
+          <label for="pdf">Attach a PDF (optional)</label>
+          <input id="pdf" type="file" accept="application/pdf,.pdf">
+          <div class="file-meta">
+            <span id="pdfName" class="file-name">No file selected</span>
+            <span id="extractStatus" class="extract-status" role="status" aria-live="polite"></span>
+          </div>
+          <span class="hint">PDF text is extracted in memory and fed into the workflow. Scanned/image-only PDFs need OCR first.</span>
+        </div>
+
+        <details class="auth">
+          <summary>API key (only needed when the server requires one)</summary>
+          <input id="apiKey" type="password" autocomplete="off" placeholder="X-API-Key value" aria-label="API key">
+        </details>
+
+        <div class="actions">
+          <button id="run" class="primary">Run workflow</button>
+          <span id="status" class="status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="card result" id="resultCard" hidden>
+        <div class="card-head">
+          <h2>Result</h2>
+          <span id="taskId" class="hint"></span>
+        </div>
+        <div id="trace" class="trace" aria-label="Agent trace"></div>
+        <div id="errors" class="errors"></div>
+
+        <h3>Specialist reports</h3>
+        <div id="agents" class="agents"></div>
+
+        <h3>Final answer</h3>
+        <article id="answer" class="answer"></article>
+      </section>
+    </main>
+
+    <footer>AgentX demo · not legal advice</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
