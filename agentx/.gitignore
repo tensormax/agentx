@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*secret*
+*api_key*
+*apikey*
+*.pem
+*.key
+
+# Prompt / agent instruction docs (excluded per request)
+AGENTS.md
+*prompt*.md
+docs/*prompt*.md
+
+# Python & tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
